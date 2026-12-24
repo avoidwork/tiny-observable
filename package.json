@@ -19,11 +19,11 @@
     "build": "npm run lint && rm -rf dist && npm run rollup && npm run types && npm test",
     "changelog": "auto-changelog -p",
     "rollup": "rollup --config",
-    "fix": "eslint --fix *.js src/*.js test/*.js",
-    "lint": "eslint *.js src/*.js test/*.js",
-    "mocha": "nyc mocha test/*.js",
+    "fix": "oxlint --fix *.js src test && oxfmt *.js src test --write",
+    "lint": "oxlint *.js src test && oxfmt *.js src test --check",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-exclude=dist/** --test-coverage-exclude=test/** --test-reporter=spec test/*.js 2>&1 | grep -A 1000 \"start of coverage report\" > coverage.txt && ! grep -q \"failing tests\" coverage.txt",
     "types": "npx -p typescript tsc src/observable.js --module es2022 --declaration --allowJs --emitDeclarationOnly --outDir types && rm types/constants.d.ts",
-    "test": "npm run lint && npm run mocha",
+    "test": "npm run lint && node --test test/*.js",
     "prepare": "husky install"
   },
   "repository": {
@@ -43,10 +43,9 @@
   "devDependencies": {
     "@rollup/plugin-terser": "^1.0.0",
     "auto-changelog": "^2.4.0",
-    "eslint": "^8.49.0",
     "husky": "^9.0.6",
-    "mocha": "^12.0.0",
-    "nyc": "^18.0.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
     "rollup": "^5.0.4",
     "typescript": "^7.0.2"
   }
