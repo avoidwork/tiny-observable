@@ -1,6 +1,5 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "ignorePatterns": [],
-  "indentWidth": 2,
-  "useTabs": false
+  "useTabs": true
 }
